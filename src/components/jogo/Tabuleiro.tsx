@@ -87,7 +87,7 @@ function Coluna({ coluna, casas, vencedoras, podeJogar, aoEscolher }: ColunaProp
   );
 }
 
-const RAIO_DO_FURO = 0.41;
+const RAIO_DO_FURO = 0.43;
 
 /** Retângulo de 7x6 com um círculo por casa; o "evenodd" deixa os círculos vazados. */
 const DESENHO_DA_MOLDURA = [
@@ -111,7 +111,7 @@ function Moldura() {
       viewBox={`0 0 ${COLUNAS} ${LINHAS}`}
       className="pointer-events-none absolute inset-0 size-full overflow-visible fill-slate-800 stroke-slate-800"
     >
-      <path d={DESENHO_DA_MOLDURA} fillRule="evenodd" strokeWidth={0.02} />
+      <path d={DESENHO_DA_MOLDURA} fillRule="evenodd" strokeWidth={0.08} />
     </svg>
   );
 }

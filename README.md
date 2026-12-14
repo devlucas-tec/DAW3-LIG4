@@ -6,11 +6,17 @@
 
 Jogo Lig 4 contra a CPU, feito em **Next.js 16 + React 19 + TypeScript**, com **Tailwind CSS v4**.
 
+| Partida em andamento | Fim de jogo |
+|---|---|
+| <img src="docs/prints/partida.jpg" alt="Partida em andamento, na vez do humano" width="260"> | <img src="docs/prints/fim-de-jogo.jpg" alt="Vitória da CPU, com as 4 fichas destacadas" width="260"> |
+
 ## Como executar
 
 Precisa do Node.js 20.9 ou mais novo.
 
 ```bash
+git clone https://github.com/devlucas-tec/DAW3-LIG4.git
+cd DAW3-LIG4
 npm install
 npm run dev     # http://localhost:3000
 ```
@@ -28,6 +34,8 @@ npm run dev     # http://localhost:3000
 - Vence quem alinhar 4 na horizontal, vertical ou diagonal. Se as 42 casas encherem sem isso, é empate.
 - No fim, o jogo indica o vencedor e destaca as 4 fichas.
 - O placar de vitórias e empates fica salvo no navegador.
+- Dá para trocar a dificuldade da CPU, começar outra partida e zerar o placar.
+- Funciona no celular e no computador, com toque, mouse ou teclado (Tab e Enter).
 
 ## Estrutura
 
