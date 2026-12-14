@@ -1,79 +1,64 @@
-# Lig 4 (Connect Four) — DAW III
+# Lig 4 (Connect Four) — Projeto 3 de DAW III
 
 - **Instituição:** IFPB — Campus Esperança (CST em Análise e Desenvolvimento de Sistemas)
 - **Disciplina:** Desenvolvimento de Aplicações Web III — Prof. André Atanasio
 - **Equipe:** João Victor de Lucena Silva, Lucas Barbosa Graciano, Paulo Moura Menezes e Valdenio Pantaleao dos Santos
 
-Jogo Lig 4 para **Android e iOS** feito em **Flutter (Dart)**, em que o usuário joga contra a CPU. A implementação **não usa React Native**.
-
-## Regras implementadas
-
-| Requisito | Como foi feito |
-|---|---|
-| Tabuleiro 7 colunas × 6 linhas (42 casas, 21 fichas por jogador) | `lib/game/board.dart` |
-| Humano joga com **vermelho** e sempre inicia; CPU joga com **azul** | `lib/ui/game_page.dart` (`_newGame`) |
-| O jogador escolhe a coluna e a ficha cai na linha mais baixa livre | `Board.drop` + animação de queda em `lib/ui/board_view.dart` |
-| Jogadores alternam as jogadas | `_play` troca a vez após cada ficha |
-| Vitória com 4 na horizontal, vertical ou diagonal | `Board.winningCells` / `Board.connectsFrom` |
-| Empate quando as 42 casas são preenchidas sem 4 alinhadas | `Board.isFull` |
-| Reconhece o fim da partida e indica o vencedor | Aviso com o resultado, as 4 fichas vencedoras destacadas e as demais esmaecidas |
-| Placar com as vitórias de cada jogador | Painel Você × Empates × CPU, salvo no aparelho (`shared_preferences`) |
-
-Extras: três níveis de dificuldade da CPU, botão de nova partida e botão para zerar o placar.
-
-## Como a CPU joga
-
-A CPU (`lib/game/cpu_player.dart`) usa **minimax na forma negamax com poda alfa-beta**:
-
-1. Se pode vencer nesta jogada, vence.
-2. Senão, simula as próximas jogadas dos dois lados até a profundidade do nível escolhido e fica com a coluna de melhor resultado garantido (isso inclui bloquear as ameaças do humano).
-3. No limite da busca, avalia o tabuleiro por heurística: fichas na coluna central e janelas de 4 casas com 2 ou 3 fichas da mesma cor e o resto vazio.
-
-| Nível | Profundidade | Observação |
-|---|---|---|
-| Fácil | 2 jogadas | 35% de chance de jogar ao acaso (mas ainda bloqueia vitória imediata) |
-| Médio | 4 jogadas | — |
-| Difícil | 6 jogadas | — |
-
-## Divisão do trabalho
-
-O desenvolvimento seguiu o fluxo `branch → Pull Request para dev → dev para main`.
-
-| Parte | Responsável | Arquivos |
-|---|---|---|
-| Estrutura inicial do projeto | Lucas Barbosa Graciano | configuração Flutter, Android, iOS e web |
-| 1. Regras do jogo | Lucas Barbosa Graciano | `lib/game/board.dart`, `test/board_test.dart` |
-| 2. CPU (minimax com poda alfa-beta) | Paulo Moura Menezes | `lib/game/cpu_player.dart`, `test/cpu_player_test.dart` |
-| 3. Desenho do tabuleiro e animação | Valdenio Pantaleao dos Santos | `lib/ui/board_view.dart`, `lib/ui/palette.dart` |
-| 4. Partida, placar e integração | Lucas Barbosa Graciano | `lib/ui/game_page.dart`, `lib/game/scoreboard.dart`, `lib/main.dart`, `test/widget_test.dart` |
-
-## Estrutura
-
-```
-lib/
-  main.dart              # MaterialApp e tema
-  game/
-    board.dart           # regras do tabuleiro (sem dependência de interface)
-    cpu_player.dart      # inteligência da CPU
-    scoreboard.dart      # placar persistido
-  ui/
-    game_page.dart       # tela do jogo, turnos, fim de partida e placar
-    board_view.dart      # desenho do tabuleiro e animação das fichas
-    palette.dart         # cores
-test/
-  board_test.dart        # queda da ficha, vitórias nas 4 direções, empate
-  cpu_player_test.dart   # CPU vence, bloqueia e não erra coluna
-  widget_test.dart       # tela inicial e uma rodada humano → CPU
-```
+Jogo Lig 4 contra a CPU, feito em **Next.js 16 + React 19 + TypeScript**, com **Tailwind CSS v4**.
 
 ## Como executar
 
-Pré-requisitos: [Flutter SDK](https://docs.flutter.dev/get-started/install) e Android Studio (Android) ou Xcode (iOS, só no macOS).
+Precisa do Node.js 20.9 ou mais novo.
 
 ```bash
-flutter pub get
-flutter test          # roda os testes
-flutter run           # roda no emulador ou celular conectado
-flutter build apk     # gera build/app/outputs/flutter-apk/app-release.apk
-flutter run -d chrome # opcional: abre a mesma versão no navegador
+npm install
+npm run dev     # http://localhost:3000
 ```
+
+| Comando | O que faz |
+|---|---|
+| `npm test` | Testes das regras, da partida e da CPU |
+| `npm run lint` | Análise do código |
+| `npm run build` e `npm start` | Versão de produção |
+
+## Como funciona
+
+- O humano joga com **vermelho** e sempre começa. A CPU joga com **azul**.
+- Ao escolher uma coluna, a ficha cai na linha mais baixa livre.
+- Vence quem alinhar 4 na horizontal, vertical ou diagonal. Se as 42 casas encherem sem isso, é empate.
+- No fim, o jogo indica o vencedor e destaca as 4 fichas.
+- O placar de vitórias e empates fica salvo no navegador.
+
+## Estrutura
+
+A lógica do jogo não depende do React, então é testada sozinha. Os hooks ligam essa lógica à tela, e os componentes só desenham.
+
+```
+src/
+  app/                       # página, layout e estilos globais
+  lib/jogo/
+    tabuleiro.ts             # casas, queda da ficha e busca de 4 alinhadas
+    partida.ts               # turnos, vitória e empate
+    cpu.ts                   # escolha da jogada da CPU
+  hooks/
+    usePartida.ts            # estado da partida e jogada da CPU
+    usePlacar.ts             # placar salvo no localStorage
+  components/jogo/
+    Jogo.tsx                 # junta os hooks e os componentes
+    Tabuleiro.tsx            # colunas, fichas e moldura
+    Ficha.tsx, Situacao.tsx, PainelPlacar.tsx, SeletorDificuldade.tsx
+```
+
+## CPU
+
+A CPU vence se puder e bloqueia a vitória imediata do humano. Fora isso, usa **minimax (negamax) com poda alfa-beta**: simula as próximas jogadas dos dois lados e fica com a coluna de melhor resultado. No limite da busca, pontua fichas na coluna central e grupos de 4 casas que ainda podem virar vitória.
+
+| Nível | Jogadas à frente | Observação |
+|---|---|---|
+| Fácil | 2 | 35% de chance de jogar em uma coluna qualquer |
+| Médio | 4 | |
+| Difícil | 6 | |
+
+## Autoria
+
+Esta versão em Next.js foi implementada por Lucas Barbosa Graciano. A primeira versão do projeto, em Flutter, está no histórico do repositório: nela, a CPU foi enviada por Paulo Moura Menezes e o desenho do tabuleiro por Valdenio Pantaleao dos Santos.
