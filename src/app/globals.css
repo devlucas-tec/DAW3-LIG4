@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+}
+
+@layer components {
+  /* A ficha cai do topo do tabuleiro: --linhas é quantas casas ela percorre. */
+  .ficha-caindo {
+    animation: cair calc(250ms + var(--linhas) * 50ms) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ficha-caindo {
+      animation: none;
+    }
+  }
+}
+
+@keyframes cair {
+  0% {
+    transform: translateY(calc(var(--linhas) * -100%));
+    animation-timing-function: ease-in;
+  }
+  65% {
+    transform: translateY(0);
+    animation-timing-function: ease-out;
+  }
+  82% {
+    transform: translateY(-12%);
+    animation-timing-function: ease-in;
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
