@@ -2,7 +2,7 @@
 
 - **Instituição:** IFPB — Campus Esperança (CST em Análise e Desenvolvimento de Sistemas)
 - **Disciplina:** Desenvolvimento de Aplicações Web III — Prof. André Atanasio
-- **Equipe:** _a definir_
+- **Equipe:** João Victor de Lucena Silva, Lucas Barbosa Graciano, Paulo Moura Menezes e Valdenio Pantaleao dos Santos
 
 Jogo Lig 4 para **Android e iOS** feito em **Flutter (Dart)**, em que o usuário joga contra a CPU. A implementação **não usa React Native**.
 
@@ -34,6 +34,18 @@ A CPU (`lib/game/cpu_player.dart`) usa **minimax na forma negamax com poda alfa-
 | Fácil | 2 jogadas | 35% de chance de jogar ao acaso (mas ainda bloqueia vitória imediata) |
 | Médio | 4 jogadas | — |
 | Difícil | 6 jogadas | — |
+
+## Divisão do trabalho
+
+O desenvolvimento seguiu o fluxo `branch → Pull Request para dev → dev para main`.
+
+| Parte | Responsável | Arquivos |
+|---|---|---|
+| Estrutura inicial do projeto | Lucas Barbosa Graciano | configuração Flutter, Android, iOS e web |
+| 1. Regras do jogo | Lucas Barbosa Graciano | `lib/game/board.dart`, `test/board_test.dart` |
+| 2. CPU (minimax com poda alfa-beta) | Paulo Moura Menezes | `lib/game/cpu_player.dart`, `test/cpu_player_test.dart` |
+| 3. Desenho do tabuleiro e animação | Valdenio Pantaleao dos Santos | `lib/ui/board_view.dart`, `lib/ui/palette.dart` |
+| 4. Partida, placar e integração | Lucas Barbosa Graciano | `lib/ui/game_page.dart`, `lib/game/scoreboard.dart`, `lib/main.dart`, `test/widget_test.dart` |
 
 ## Estrutura
 
