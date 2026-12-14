@@ -58,7 +58,3 @@ A CPU vence se puder e bloqueia a vitória imediata do humano. Fora isso, usa **
 | Fácil | 2 | 35% de chance de jogar em uma coluna qualquer |
 | Médio | 4 | |
 | Difícil | 6 | |
-
-## Autoria
-
-Esta versão em Next.js foi implementada por Lucas Barbosa Graciano. A primeira versão do projeto, em Flutter, está no histórico do repositório: nela, a CPU foi enviada por Paulo Moura Menezes e o desenho do tabuleiro por Valdenio Pantaleao dos Santos.
